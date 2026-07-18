@@ -1,0 +1,50 @@
+{
+  "dataset": "VisDrone2019-DET (val split, 548 images, 10 object classes)",
+  "results": [
+    {
+      "method": "YOLOv8s (COCO-pretrained, zero-shot)",
+      "training_data": "0 images (COCO pretraining only)",
+      "classes_evaluated": ["person", "bicycle", "car", "truck", "bus", "motor"],
+      "classes_excluded": ["van", "tricycle", "awning-tricycle"],
+      "exclusion_reason": "No equivalent class exists in COCO's 80-class taxonomy",
+      "mAP50": 0.143,
+      "mAP50_95": 0.092
+    },
+    {
+      "method": "Grounding DINO-base (zero-shot, text-prompted)",
+      "training_data": "0 images (open-vocabulary pretraining only)",
+      "classes_evaluated": ["person", "bicycle", "car", "truck", "bus", "motor"],
+      "classes_excluded": ["van", "tricycle", "awning-tricycle"],
+      "exclusion_reason": "Excluded to keep this comparison directly apples-to-apples with the YOLOv8 zero-shot row above",
+      "mAP50": 0.221,
+      "mAP50_95": 0.136
+    },
+    {
+      "method": "YOLOv8s (fine-tuned on VisDrone train split)",
+      "training_data": "6471 images, 20 epochs, batch 32, imgsz 640",
+      "classes_evaluated": ["pedestrian", "people", "bicycle", "car", "van", "truck", "tricycle", "awning-tricycle", "bus", "motor"],
+      "classes_excluded": [],
+      "mAP50": 0.363,
+      "mAP50_95": 0.208,
+      "per_class_AP50": {
+        "pedestrian": 0.383,
+        "people": 0.294,
+        "bicycle": 0.115,
+        "car": 0.764,
+        "van": 0.418,
+        "truck": 0.355,
+        "tricycle": 0.250,
+        "awning-tricycle": 0.133,
+        "bus": 0.511,
+        "motor": 0.408
+      }
+    },
+    {
+      "method": "Grounded-SAM (Grounding DINO boxes -> SAM masks)",
+      "training_data": "0 images",
+      "result_type": "qualitative",
+      "note": "VisDrone provides bounding-box ground truth only, not pixel-level masks, so mask IoU / mAP cannot be computed against this dataset. Evaluated qualitatively via visual inspection on sample images instead of forcing a metric the ground truth doesn't support.",
+      "output_file": "assets/grounded_sam_demo.png"
+    }
+  ]
+}
